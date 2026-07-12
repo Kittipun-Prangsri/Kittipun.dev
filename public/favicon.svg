@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <!-- Background rounded plate -->
+  <rect width="90" height="90" x="5" y="5" rx="24" fill="#121424" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
+  
+  <!-- Futuristic geometric K -->
+  <!-- Stem -->
+  <rect x="25" y="22" width="12" height="56" rx="4" fill="url(#glow)" />
+  <!-- Top diagonal branch -->
+  <path d="M 37 50 L 65 22 A 4 4 0 0 1 71 22 L 71 30 A 4 4 0 0 1 69 34 L 49 54 Z" fill="url(#glow)" />
+  <!-- Bottom diagonal branch -->
+  <path d="M 44 48 L 68 74 A 4 4 0 0 1 68 80 L 60 80 A 4 4 0 0 1 56 78 L 37 57 Z" fill="url(#glow)" />
+</svg>

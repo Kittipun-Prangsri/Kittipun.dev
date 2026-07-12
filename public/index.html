@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kittipun.dev - Dev Portfolio & Digital Store</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Premium CSS Styles -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    // Tailwind Custom Configuration for theme matching
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberDark: '#0b0c16',
+            cyberCard: '#121424',
+            cyberActive: '#191c32',
+            cyberIndigo: '#6366f1',
+            cyberCyan: '#06b6d4',
+            cyberMagenta: '#d946ef',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#0b0c16] text-gray-100 font-sans selection:bg-indigo-500 selection:text-white">
+
+  <!-- Glow Background Effects -->
+  <div class="relative w-full overflow-hidden">
+    <div class="grid-bg"></div>
+    <div class="gradient-glow-1"></div>
+    <div class="gradient-glow-2"></div>
+
+    <!-- Navigation Header -->
+    <nav class="sticky top-0 z-50 glass border-b border-white/5 py-4 px-6 md:px-12 flex justify-between items-center transition-all duration-300">
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+          K
+        </div>
+        <span class="text-xl font-extrabold tracking-tight text-white group-hover:opacity-85 transition-opacity">
+          Kittipun<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">.dev</span>
+        </span>
+      </a>
+      
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#portfolio" class="nav-link text-sm font-medium text-gray-300 hover:text-white">ผลงาน (Portfolio)</a>
+        <a href="#store" class="nav-link text-sm font-medium text-gray-300 hover:text-white">ร้านค้า (Digital Store)</a>
+        <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-white">ติดต่อเรา</a>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <!-- Admin Dashboard quick access -->
+        <button id="dashboardBtn" onclick="toggleAdminDashboard()" class="hidden text-xs bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/30 px-3 py-1.5 rounded-lg transition-all flex items-center gap-1">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Dashboard
+        </button>
+        
+        <button id="adminLoginBtn" onclick="openLoginModal()" class="text-xs bg-white/5 hover:bg-white/10 text-white border border-white/10 px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 font-semibold">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i> Admin Login
+        </button>
+        
+        <button id="logoutBtn" onclick="logoutAdmin()" class="hidden text-xs bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 font-semibold">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> ออกจากระบบ
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-24 px-6 md:px-12 text-center max-w-4xl mx-auto z-10">
+      <div class="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/30 px-3 py-1 rounded-full text-indigo-400 text-xs font-semibold mb-6 animate-pulse">
+        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+        รับพัฒนาระบบ และ จำหน่ายเทมเพลตซอร์สโค้ดสำเร็จรูป
+      </div>
+      
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+        <span class="text-gradient">พัฒนาระบบที่ตอบโจทย์</span><br>
+        <span class="text-gradient-accent">ใช้งานได้จริง มีประสิทธิภาพ</span>
+      </h1>
+      
+      <p class="text-gray-400 text-base md:text-lg max-w-2xl mx-auto mb-10">
+        ออกแบบและพัฒนา Web App, ระบบวิเคราะห์ข้อมูล, สคริปต์อัตโนมัติ และ Dashboard สำเร็จรูปสำหรับธุรกิจของคุณในราคาที่คุ้มค่า
+      </p>
+      
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+        <a href="#store" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-accent text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all hover:shadow-indigo-500/40 text-center flex items-center justify-center gap-2">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i> ดูสินค้าดิจิทัล
+        </a>
+        <a href="#portfolio" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-semibold border border-white/10 transition-all text-center flex items-center justify-center gap-2">
+          <i data-lucide="code" class="w-4 h-4"></i> ดูตัวอย่างผลงาน
+        </a>
+      </div>
+      
+      <!-- Stats Highlights -->
+      <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto mt-20 p-6 rounded-2xl glass border border-white/5">
+        <div>
+          <div class="text-2xl md:text-3xl font-extrabold text-white">20+</div>
+          <div class="text-xs text-gray-400 mt-1">ส่งมอบโปรเจกต์</div>
+        </div>
+        <div class="border-x border-white/10">
+          <div class="text-2xl md:text-3xl font-extrabold text-cyan-400">100%</div>
+          <div class="text-xs text-gray-400 mt-1">ความพึงพอใจลูกค้า</div>
+        </div>
+        <div>
+          <div class="text-2xl md:text-3xl font-extrabold text-indigo-400">24/7</div>
+          <div class="text-xs text-gray-400 mt-1">พร้อมดูแลสนับสนุน</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Dashboard Section (Visible only when logged in) -->
+    <section id="adminDashboardSection" class="hidden py-12 px-6 md:px-12 max-w-6xl mx-auto z-10 relative">
+      <div class="glass border border-indigo-500/30 rounded-2xl p-6 md:p-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/10 pb-6 mb-8 gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="layout-dashboard" class="text-indigo-400"></i> แผงควบคุมระบบ (Admin Dashboard)
+            </h2>
+            <p class="text-sm text-gray-400 mt-1">จัดการผลงานและอัปเดตสินค้าบนหน้าเว็บได้แบบเรียลไทม์</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="logoutAdmin()" class="bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 px-4 py-2 rounded-lg text-sm transition-all flex items-center gap-1">
+              <i data-lucide="log-out" class="w-4 h-4"></i> ออกจากระบบ
+            </button>
+          </div>
+        </div>
+
+        <!-- Dashboard Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <div class="bg-white/5 border border-white/10 p-5 rounded-xl flex items-center justify-between">
+            <div>
+              <span class="text-xs text-gray-400 block uppercase tracking-wider font-semibold">รายการผลงานทั้งหมด</span>
+              <span id="statPortfolioCount" class="text-3xl font-extrabold text-white mt-1 block">0</span>
+            </div>
+            <div class="p-3 bg-indigo-500/10 rounded-lg text-indigo-400">
+              <i data-lucide="briefcase" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="bg-white/5 border border-white/10 p-5 rounded-xl flex items-center justify-between">
+            <div>
+              <span class="text-xs text-gray-400 block uppercase tracking-wider font-semibold">รายการสินค้าดิจิทัล</span>
+              <span id="statProductCount" class="text-3xl font-extrabold text-cyan-400 mt-1 block">0</span>
+            </div>
+            <div class="p-3 bg-cyan-500/10 rounded-lg text-cyan-400">
+              <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="bg-white/5 border border-white/10 p-5 rounded-xl flex items-center justify-between">
+            <div>
+              <span class="text-xs text-gray-400 block uppercase tracking-wider font-semibold">คำขอติดต่อจากลูกค้า</span>
+              <span id="statInquiryCount" class="text-3xl font-extrabold text-indigo-400 mt-1 block">0</span>
+            </div>
+            <div class="p-3 bg-pink-500/10 rounded-lg text-pink-400">
+              <i data-lucide="mail" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Manage Portfolio items -->
+          <div class="bg-white/5 border border-white/5 rounded-xl p-6">
+            <h3 class="text-lg font-bold mb-4 text-white flex items-center gap-2 border-b border-white/10 pb-2">
+              <i data-lucide="folder-plus" class="text-indigo-400 w-5 h-5"></i> เพิ่ม / จัดการ ผลงาน
+            </h3>
+            
+            <form id="portfolioForm" onsubmit="handlePortfolioSubmit(event)" class="space-y-4">
+              <input type="hidden" id="portfolioEditIndex">
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">ชื่อผลงาน</label>
+                <input type="text" id="portfolioTitle" required placeholder="เช่น ระบบจองคิวออนไลน์" class="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1">หมวดหมู่</label>
+                  <select id="portfolioCategory" class="w-full bg-[#121424] border border-white/10 rounded-lg p-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+                    <option value="webapp">Web App</option>
+                    <option value="dashboard">Dashboard</option>
+                    <option value="script">Script/Automation</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1">แท็กเทคโนโลยี (คั่นด้วยจุลภาค)</label>
+                  <input type="text" id="portfolioTags" required placeholder="Tailwind, Supabase, Node" class="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">รายละเอียดสั้นๆ</label>
+                <input type="text" id="portfolioShortDesc" required placeholder="สรุปจุดเด่นของระบบ" class="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">รายละเอียดตัวเต็ม</label>
+                <textarea id="portfolioDesc" rows="3" required placeholder="ฟังก์ชันเด่น โครงสร้างฐานข้อมูล ประโยชน์ที่ได้..." class="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-sm text-white focus:outline-none focus:border-indigo-500"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg text-sm transition-all flex items-center justify-center gap-1.5">
+                <i data-lucide="check" class="w-4 h-4"></i> บันทึกข้อมูลผลงาน
+              </button>
+            </form>
+          </div>
+
+          <!-- Manage Marketplace items -->
+          <div class="bg-white/5 border border-white/5 rounded-xl p-6">
+            <h3 class="text-lg font-bold mb-4 text-white flex items-center gap-2 border-b border-white/10 pb-2">
+              <i data-lucide="plus-circle" class="text-cyan-400 w-5 h-5"></i> เพิ่ม / จัดการ สินค้าและสคริปต์
+            </h3>
+            
+            <form id="productForm" onsubmit="handleProductSubmit(event)" class="space-y-4">
+              <input type="hidden" id="productEditIndex">
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">ชื่อสินค้าดิจิทัล</label>
+                <input type="text" id="productTitle" required placeholder="เช่น Script ดึงรายงานสรุปผล" class="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1">ราคา (บาท)</label>
+                  <input type="number" id="productPrice" required placeholder="เช่น 350" class="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1">ประเภท</label>
+                  <select id="productType" class="w-full bg-[#121424] border border-white/10 rounded-lg p-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+                    <option value="template">Template</option>
+                    <option value="script">Script</option>
+                    <option value="plugin">Plugin</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">คำอธิบายสั้นๆ</label>
+                <input type="text" id="productShortDesc" required placeholder="อธิบายประโยชน์สั้นๆ เพื่อให้ง่ายในการตัดสินใจ" class="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">ลิงก์ดาวน์โหลดซอร์สโค้ด (หลังชำระเงินสำเร็จ)</label>
+                <input type="text" id="productDownloadLink" required placeholder="เช่น https://github.com/username/repo/zipball/main" class="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+              </div>
+              <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 rounded-lg text-sm transition-all flex items-center justify-center gap-1.5">
+                <i data-lucide="check" class="w-4 h-4"></i> บันทึกข้อมูลสินค้า
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Inquiries Display list -->
+        <div class="mt-8 bg-white/5 border border-white/5 rounded-xl p-6">
+          <h3 class="text-lg font-bold mb-4 text-white flex items-center gap-2 border-b border-white/10 pb-2">
+            <i data-lucide="mail-open" class="text-pink-400 w-5 h-5"></i> รายการคำขอติดต่อจากลูกค้า
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-white/10 text-xs text-gray-400 uppercase">
+                  <th class="py-3 px-4">วันที่ติดต่อ</th>
+                  <th class="py-3 px-4">ผู้ติดต่อ</th>
+                  <th class="py-3 px-4">เรื่อง</th>
+                  <th class="py-3 px-4">รายละเอียดข้อความ</th>
+                  <th class="py-3 px-4 text-center">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="inquiriesTableBody">
+                <!-- Inquiries rows inserted dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 px-6 md:px-12 max-w-6xl mx-auto z-10 relative">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+        <div>
+          <h2 class="text-3xl font-bold text-white">ผลงานการพัฒนาระบบ</h2>
+          <p class="text-sm text-gray-400 mt-2">โปรเจกต์ที่ส่งมอบให้ลูกค้าและได้รับการใช้งานจริงในองค์กร</p>
+        </div>
+        <!-- Portfolio categories -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterPortfolio('all')" class="portfolio-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white border border-indigo-500 transition-all">ทั้งหมด</button>
+          <button onclick="filterPortfolio('webapp')" class="portfolio-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 border border-white/10 hover:border-white/20 transition-all">Web App</button>
+          <button onclick="filterPortfolio('dashboard')" class="portfolio-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 border border-white/10 hover:border-white/20 transition-all">Dashboard</option>
+          <button onclick="filterPortfolio('script')" class="portfolio-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 border border-white/10 hover:border-white/20 transition-all">Scripts</option>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Digital Store (Marketplace) Section -->
+    <section id="store" class="py-24 px-6 md:px-12 max-w-6xl mx-auto z-10 relative">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-white">ร้านค้าและดาวน์โหลดสคริปต์ (Digital Store)</h2>
+        <p class="text-sm text-gray-400 mt-2">ชำระเงินและรับลิงก์ดาวน์โหลดซอร์สโค้ดไปปรับใช้งานได้ทันที</p>
+      </div>
+
+      <!-- Store Grid -->
+      <div id="storeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Contact & Inquiries Section -->
+    <section id="contact" class="py-24 px-6 md:px-12 max-w-4xl mx-auto z-10 relative">
+      <div class="glass border border-white/5 rounded-2xl p-8 md:p-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div>
+            <h2 class="text-2xl font-bold text-white mb-4">ติดต่อขอคำแนะนำ / พัฒนาระบบ</h2>
+            <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+              ต้องการจ้างงานพัฒนาโปรเจกต์ สอบถามฟังก์ชันการใช้งานของสคริปต์ หรือขอรับคำปรึกษาทางเทคนิคเกี่ยวกับการสร้างฐานข้อมูล สามารถกรอกรายละเอียดฝากเรื่องไว้ได้เลยครับ
+            </p>
+            <div class="space-y-4 text-sm text-gray-300">
+              <div class="flex items-center gap-3">
+                <div class="p-2 bg-indigo-500/10 rounded-lg text-indigo-400">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </div>
+                <span>support@kittipun.dev</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="p-2 bg-cyan-500/10 rounded-lg text-cyan-400">
+                  <i data-lucide="message-square" class="w-4 h-4"></i>
+                </div>
+                <span>Line Official: @kittipun.dev</span>
+              </div>
+            </div>
+          </div>
+          
+          <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">ชื่อผู้ติดต่อ</label>
+              <input type="text" id="contactName" required placeholder="คุณรักคอมพิวเตอร์" class="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">อีเมลติดต่อกลับ</label>
+              <input type="email" id="contactEmail" required placeholder="name@domain.com" class="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">หัวข้อการติดต่อ</label>
+              <input type="text" id="contactSubject" required placeholder="จ้างพัฒนาระบบจองคิว / ขอซื้อสคริปต์" class="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">ข้อความรายละเอียด</label>
+              <textarea id="contactMessage" rows="4" required placeholder="อธิบายระบบที่ต้องการ หรือฟังก์ชันการทำงานคร่าวๆ" class="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-gradient-accent text-white font-semibold py-2.5 rounded-lg text-sm shadow hover:shadow-indigo-500/20 transition-all flex items-center justify-center gap-1.5">
+              <i data-lucide="send" class="w-4 h-4"></i> ส่งข้อความติดต่อ
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-white/5 mt-12 text-center text-xs text-gray-500 relative z-10">
+      <p class="mb-2">© 2026 Kittipun.dev - Dev Portfolio & Digital Store. All Rights Reserved.</p>
+      <p>ระบบสร้างและจัดการข้อมูลหลังบ้านแบบ Real-time โดยบูรณาการควบคู่กับ Supabase Database</p>
+    </footer>
+  </div>
+
+  <!-- Dialog: Admin Login Modal -->
+  <dialog id="loginModal" class="custom-dialog glass rounded-2xl border border-white/10">
+    <div class="p-6 md:p-8">
+      <div class="flex justify-between items-center border-b border-white/10 pb-4 mb-6">
+        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+          <i data-lucide="lock" class="text-indigo-400 w-5 h-5"></i> ล็อกอินเข้าสู่ระบบจัดการ
+        </h2>
+        <button onclick="closeLoginModal()" class="text-gray-400 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mb-6">
+        <label class="block text-xs font-semibold text-gray-300 mb-1">Username / ผู้ใช้งาน</label>
+        <input type="text" id="username" placeholder="ระบุผู้ใช้งาน" class="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+      </div>
+      <div class="mb-6">
+        <label class="block text-xs font-semibold text-gray-300 mb-1">Password / รหัสผ่าน</label>
+        <input type="password" id="password" placeholder="ระบุรหัสผ่าน" class="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+      </div>
+
+      <div class="flex justify-end gap-3 mt-8">
+        <button onclick="closeLoginModal()" class="px-4 py-2 border border-white/10 rounded-lg text-sm text-gray-400 hover:bg-white/5 hover:text-white transition-all">ยกเลิก</button>
+        <button onclick="loginAdmin()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold transition-all">เข้าสู่ระบบ</button>
+      </div>
+      
+      <p id="loginMessage" class="text-xs mt-4 text-center hidden"></p>
+    </div>
+  </dialog>
+
+  <!-- Dialog: Portfolio Item Detail -->
+  <dialog id="portfolioDetailModal" class="custom-dialog glass rounded-2xl border border-white/10">
+    <div class="p-6 md:p-8">
+      <div class="flex justify-between items-start border-b border-white/10 pb-4 mb-6">
+        <div>
+          <span id="detailModalCategory" class="badge">หมวดหมู่</span>
+          <h2 id="detailModalTitle" class="text-2xl font-bold text-white mt-2">ชื่อโครงการผลงาน</h2>
+        </div>
+        <button onclick="closePortfolioDetailModal()" class="text-gray-400 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      
+      <div class="space-y-6">
+        <!-- Mockup Image / Preview -->
+        <div class="h-48 md:h-64 bg-slate-800 rounded-xl flex flex-col items-center justify-center border border-white/5 relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-cyan-500/10"></div>
+          <i data-lucide="layout" class="w-12 h-12 text-indigo-400 mb-2 relative z-10"></i>
+          <span class="text-xs text-gray-400 relative z-10">ภาพจำลองและข้อมูลโครงสร้างระบบ</span>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-2">รายละเอียดระบบ</h3>
+          <p id="detailModalDesc" class="text-gray-300 text-sm leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-2">เทคโนโลยีที่ใช้งาน</h3>
+          <div id="detailModalTags" class="flex flex-wrap gap-2">
+            <!-- Rendered tags -->
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex justify-end gap-3">
+          <button onclick="closePortfolioDetailModal()" class="px-5 py-2 bg-white/5 border border-white/10 text-gray-300 hover:text-white rounded-lg text-sm transition-all">
+            ปิดหน้านี้
+          </button>
+          <a id="detailModalDemoLink" href="#" target="_blank" class="px-5 py-2 bg-gradient-accent text-white font-semibold rounded-lg text-sm shadow transition-all hover:opacity-90 flex items-center gap-1.5">
+            <i data-lucide="external-link" class="w-4 h-4"></i> เยี่ยมชมเว็บบอร์ด
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog: Marketplace Checkout Flow -->
+  <dialog id="checkoutModal" class="custom-dialog glass rounded-2xl border border-white/10">
+    <div class="p-6 md:p-8">
+      <div class="flex justify-between items-center border-b border-white/10 pb-4 mb-6">
+        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+          <i data-lucide="shopping-cart" class="text-cyan-400 w-5 h-5"></i> ขั้นตอนการซื้อสินค้า
+        </h2>
+        <button onclick="closeCheckoutModal()" class="text-gray-400 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Steps status bar -->
+      <div class="flex items-center justify-between mb-8 px-4 text-xs font-semibold">
+        <div class="flex flex-col items-center gap-1 text-cyan-400">
+          <span class="w-6 h-6 rounded-full bg-cyan-400 text-[#0b0c16] flex items-center justify-center font-bold">1</span>
+          <span>ตรวจสอบ</span>
+        </div>
+        <div class="h-0.5 bg-white/10 flex-1 mx-2"></div>
+        <div id="checkoutStepIndicator2" class="flex flex-col items-center gap-1 text-gray-500">
+          <span id="stepBadge2" class="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center font-bold">2</span>
+          <span>ชำระเงิน</span>
+        </div>
+        <div class="h-0.5 bg-white/10 flex-1 mx-2"></div>
+        <div id="checkoutStepIndicator3" class="flex flex-col items-center gap-1 text-gray-500">
+          <span id="stepBadge3" class="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center font-bold">3</span>
+          <span>รับสินค้า</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Steps contents -->
+      <div id="checkoutStep1" class="space-y-4">
+        <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+          <span class="text-xs text-gray-400 block" id="checkoutProductType">Template</span>
+          <h3 class="text-lg font-bold text-white mt-1" id="checkoutProductName">Product Name</h3>
+          <p class="text-sm text-gray-400 mt-2" id="checkoutProductDesc">Short Description</p>
+        </div>
+        <div class="flex justify-between items-center py-2 text-sm">
+          <span class="text-gray-300">ยอดชำระสุทธิ</span>
+          <span class="text-xl font-bold text-cyan-400" id="checkoutProductPrice">฿ 0</span>
+        </div>
+        <button onclick="goToCheckoutStep2()" class="w-full py-3 bg-gradient-accent text-white font-semibold rounded-xl text-sm transition-all shadow-lg hover:shadow-indigo-500/20">
+          ยืนยันการทำรายการชำระเงิน
+        </button>
+      </div>
+
+      <div id="checkoutStep2" class="hidden space-y-6 text-center">
+        <p class="text-sm text-gray-300">สแกนชำระเงินผ่านระบบ PromptPay QR Code</p>
+        
+        <!-- PromptPay QR Code mock -->
+        <div class="bg-white p-4 rounded-xl max-w-[200px] mx-auto flex flex-col items-center border border-white/10">
+          <div class="w-40 h-40 bg-slate-900 rounded flex items-center justify-center relative overflow-hidden mb-2">
+            <!-- Simulated QR Code matrix using HTML elements -->
+            <div class="grid grid-cols-4 gap-1 p-2 w-full h-full bg-white text-black font-extrabold text-[8px] tracking-tighter leading-none select-none">
+              <div class="bg-black"></div><div class="bg-black"></div><div></div><div class="bg-black"></div>
+              <div></div><div class="bg-black"></div><div class="bg-black"></div><div></div>
+              <div class="bg-black"></div><div></div><div class="bg-black"></div><div class="bg-black"></div>
+              <div class="bg-black"></div><div class="bg-black"></div><div></div><div class="bg-black"></div>
+            </div>
+            <!-- Central icon -->
+            <div class="absolute bg-blue-600 text-white font-bold px-1 py-0.5 rounded text-[8px]">PROMPT PAY</div>
+          </div>
+          <span class="text-xs text-gray-800 font-bold">Kittipun.dev Digital Store</span>
+        </div>
+
+        <div class="text-xs text-gray-400">
+          ระบบจะตรวจสอบสลิปอัตโนมัติภายใน 5-10 วินาทีหลังจากสแกนชำระเรียบร้อย
+        </div>
+
+        <button onclick="goToCheckoutStep3()" class="w-full py-3 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-1.5">
+          <i data-lucide="check-circle" class="w-4 h-4"></i> ชำระเงินเรียบร้อยแล้ว (จำลองสลิป)
+        </button>
+      </div>
+
+      <div id="checkoutStep3" class="hidden space-y-6 text-center">
+        <div class="p-3 bg-green-500/10 border border-green-500/25 rounded-full w-16 h-16 mx-auto flex items-center justify-center text-green-400">
+          <i data-lucide="check-circle2" class="w-10 h-10 animate-bounce"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-white">ชำระเงินเสร็จสมบูรณ์!</h3>
+          <p class="text-sm text-gray-400 mt-2">ขอบคุณที่สนับสนุนผลงานของเรา สามารถดาวน์โหลดซอร์สโค้ดได้ด้านล่างนี้</p>
+        </div>
+
+        <div class="bg-white/5 p-4 rounded-xl border border-white/10 flex items-center justify-between">
+          <span class="text-sm text-gray-300 font-medium font-mono text-left truncate max-w-[200px]" id="checkoutDownloadFileName">SourceCode_Package.zip</span>
+          <a id="checkoutDownloadLink" href="#" target="_blank" class="px-4 py-2 bg-green-500 hover:bg-green-600 text-white text-xs font-semibold rounded-lg transition-all flex items-center gap-1">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> ดาวน์โหลดเลย
+          </a>
+        </div>
+
+        <button onclick="closeCheckoutModal()" class="w-full py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white rounded-lg text-sm transition-all">
+          เสร็จสิ้น
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Interactive toast notification container -->
+  <div id="toast-container"></div>
+
+  <script>
+    // Global Store arrays
+    let portfolioItems = [];
+    let products = [];
+    let inquiries = [];
+
+    // System state
+    let isLoggedIn = false;
+
+    // Initialization
+    window.addEventListener('DOMContentLoaded', () => {
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // Check current login status
+      checkLoginStatus();
+
+      // Load data from Express APIs
+      loadDatabase();
+    });
+
+    function checkLoginStatus() {
+      // Check current login status from session storage
+      const token = sessionStorage.getItem('adminToken');
+      if (token) {
+        isLoggedIn = true;
+        updateUIForLoginState();
+      }
+    }
+
+    async function loadDatabase() {
+      try {
+        // Fetch Portfolio
+        const resPortfolio = await fetch('/api/portfolio');
+        if (resPortfolio.ok) {
+          portfolioItems = await resPortfolio.json();
+          renderPortfolio();
+        }
+
+        // Fetch Products
+        const resProducts = await fetch('/api/products');
+        if (resProducts.ok) {
+          products = await resProducts.json();
+          renderProducts();
+        }
+
+        // Fetch Inquiries (Only if logged in)
+        if (isLoggedIn) {
+          await loadInquiries();
+        }
+
+        updateStats();
+      } catch (error) {
+        console.error('Error loading database:', error);
+        showToast("เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์", "error");
+      }
+    }
+
+    async function loadInquiries() {
+      const token = sessionStorage.getItem('adminToken');
+      try {
+        const res = await fetch('/api/inquiries', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        if (res.ok) {
+          inquiries = await res.json();
+          renderInquiriesTable();
+        }
+      } catch (error) {
+        console.error('Error fetching inquiries:', error);
+      }
+    }
+
+    function updateStats() {
+      document.getElementById('statPortfolioCount').innerText = portfolioItems.length;
+      document.getElementById('statProductCount').innerText = products.length;
+      document.getElementById('statInquiryCount').innerText = inquiries.length;
+    }
+
+    // Render Functions
+    function renderPortfolio(filter = 'all') {
+      const grid = document.getElementById('portfolioGrid');
+      grid.innerHTML = '';
+
+      portfolioItems.forEach((item, index) => {
+        if (filter !== 'all' && item.category !== filter) return;
+
+        const tagsArray = item.tags.split(',').map(t => t.trim());
+        let badgesHtml = tagsArray.map(tag => `<span class="badge">${tag}</span>`).join(' ');
+        const shortDesc = item.shortDesc || item.short_desc;
+
+        // Create card element
+        const card = document.createElement('div');
+        card.className = "glass glass-hover p-6 rounded-2xl border border-white/5 flex flex-col justify-between cursor-pointer";
+        card.setAttribute('onclick', `openPortfolioDetail(${index})`);
+        
+        card.innerHTML = `
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-xs uppercase tracking-wider text-indigo-400 font-bold">${item.category.toUpperCase()}</span>
+              <div class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">${item.title}</h3>
+            <p class="text-sm text-gray-400 mb-6 leading-relaxed">${shortDesc}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-4 border-t border-white/5">
+            ${badgesHtml}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('storeGrid');
+      grid.innerHTML = '';
+
+      products.forEach((prod, index) => {
+        const shortDesc = prod.shortDesc || prod.short_desc;
+        const card = document.createElement('div');
+        card.className = "glass glass-hover p-6 rounded-2xl border border-white/5 flex flex-col justify-between";
+        
+        card.innerHTML = `
+          <div>
+            <!-- Banner Mockup -->
+            <div class="h-36 bg-slate-800/80 rounded-xl mb-4 flex items-center justify-center border border-white/5 text-gray-500 relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-indigo-500/5"></div>
+              <div class="flex flex-col items-center gap-1.5 relative z-10">
+                <i data-lucide="${prod.type === 'template' ? 'layout' : 'terminal'}" class="w-8 h-8 text-cyan-400"></i>
+                <span class="text-[10px] font-semibold tracking-widest uppercase text-gray-400">${prod.type} File</span>
+              </div>
+            </div>
+            <h3 class="font-bold text-white text-base mb-1 truncate">${prod.title}</h3>
+            <p class="text-xs text-gray-400 mb-6 leading-relaxed line-clamp-2">${shortDesc}</p>
+          </div>
+          <div class="flex justify-between items-center pt-4 border-t border-white/5">
+            <div>
+              <span class="text-xs text-gray-400 block">ราคาจำหน่าย</span>
+              <span class="text-lg font-extrabold text-cyan-400">฿ ${prod.price.toLocaleString()}</span>
+            </div>
+            <button onclick="openCheckoutModal(${index})" class="bg-gradient-accent text-white px-4 py-2 rounded-xl hover:opacity-90 transition-all text-xs font-bold flex items-center gap-1">
+              <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> ซื้อเลย
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    function renderInquiriesTable() {
+      const tbody = document.getElementById('inquiriesTableBody');
+      tbody.innerHTML = '';
+
+      if (inquiries.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 text-center text-sm text-gray-500">ยังไม่มีข้อมูลการติดต่อผ่านทางหน้าเว็บ</td>
+          </tr>
+        `;
+        return;
+      }
+
+      inquiries.forEach((item, index) => {
+        const row = document.createElement('tr');
+        row.className = "border-b border-white/5 text-sm hover:bg-white/5 transition-colors";
+        
+        // Handle date conversion from timestamp or default string
+        let formattedDate = item.created_at;
+        if (formattedDate) {
+          try {
+            const d = new Date(formattedDate);
+            formattedDate = `${d.getDate()} ${getMonthName(d.getMonth())} ${d.getFullYear()} ${padZero(d.getHours())}:${padZero(d.getMinutes())}`;
+          } catch(e) {}
+        } else {
+          formattedDate = item.date || 'ไม่ระบุเวลา';
+        }
+
+        row.innerHTML = `
+          <td class="py-4 px-4 text-gray-400 whitespace-nowrap">${formattedDate}</td>
+          <td class="py-4 px-4 font-semibold text-white">
+            ${item.name}
+            <span class="block text-xs text-gray-400 font-normal mt-0.5">${item.email}</span>
+          </td>
+          <td class="py-4 px-4 text-cyan-400">${item.subject}</td>
+          <td class="py-4 px-4 text-gray-300 max-w-xs truncate">${item.message}</td>
+          <td class="py-4 px-4 text-center">
+            <button onclick="deleteInquiry(${index})" class="text-red-400 hover:text-red-300 p-1.5 transition-colors" title="ลบข้อความ">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    // Modal Control Functions
+    function openLoginModal() {
+      const modal = document.getElementById('loginModal');
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      const msgBox = document.getElementById('loginMessage');
+      msgBox.classList.add('hidden');
+      modal.showModal();
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('loginModal');
+      modal.close();
+    }
+
+    function openPortfolioDetail(index) {
+      const modal = document.getElementById('portfolioDetailModal');
+      const item = portfolioItems[index];
+
+      const desc = item.desc;
+      const demoLink = item.demoLink || item.demo_link || "#";
+
+      document.getElementById('detailModalCategory').innerText = item.category.toUpperCase();
+      document.getElementById('detailModalTitle').innerText = item.title;
+      document.getElementById('detailModalDesc').innerText = desc;
+      
+      const tagsContainer = document.getElementById('detailModalTags');
+      tagsContainer.innerHTML = '';
+      item.tags.split(',').forEach(tag => {
+        const span = document.createElement('span');
+        span.className = "badge";
+        span.innerText = tag.trim();
+        tagsContainer.appendChild(span);
+      });
+
+      const demoLinkElem = document.getElementById('detailModalDemoLink');
+      demoLinkElem.href = demoLink;
+
+      modal.showModal();
+    }
+
+    function closePortfolioDetailModal() {
+      document.getElementById('portfolioDetailModal').close();
+    }
+
+    // Interactive Checkout controls
+    let selectedProductIndex = null;
+    function openCheckoutModal(index) {
+      selectedProductIndex = index;
+      const modal = document.getElementById('checkoutModal');
+      const prod = products[index];
+      const shortDesc = prod.shortDesc || prod.short_desc;
+      const downloadLink = prod.downloadLink || prod.download_link || "#";
+
+      // Setup labels
+      document.getElementById('checkoutProductType').innerText = prod.type.toUpperCase() + " FILE";
+      document.getElementById('checkoutProductName').innerText = prod.title;
+      document.getElementById('checkoutProductDesc').innerText = shortDesc;
+      document.getElementById('checkoutProductPrice').innerText = `฿ ${prod.price.toLocaleString()}`;
+      document.getElementById('checkoutDownloadFileName').innerText = `${prod.title.replace(/\s+/g, '_')}_SourceCode.zip`;
+
+      // Set download link url
+      document.getElementById('checkoutDownloadLink').href = downloadLink;
+
+      // Show step 1
+      resetCheckoutModalSteps();
+      modal.showModal();
+    }
+
+    function resetCheckoutModalSteps() {
+      document.getElementById('checkoutStep1').classList.remove('hidden');
+      document.getElementById('checkoutStep2').classList.add('hidden');
+      document.getElementById('checkoutStep3').classList.add('hidden');
+
+      document.getElementById('checkoutStepIndicator2').className = "flex flex-col items-center gap-1 text-gray-500";
+      document.getElementById('stepBadge2').className = "w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center font-bold";
+
+      document.getElementById('checkoutStepIndicator3').className = "flex flex-col items-center gap-1 text-gray-500";
+      document.getElementById('stepBadge3').className = "w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center font-bold";
+    }
+
+    function goToCheckoutStep2() {
+      document.getElementById('checkoutStep1').classList.add('hidden');
+      document.getElementById('checkoutStep2').classList.remove('hidden');
+
+      // Highlight step 2 indicator
+      document.getElementById('checkoutStepIndicator2').className = "flex flex-col items-center gap-1 text-cyan-400";
+      document.getElementById('stepBadge2').className = "w-6 h-6 rounded-full bg-cyan-400 text-[#0b0c16] flex items-center justify-center font-bold";
+      
+      showToast("ระบบสุ่มสร้างหมายเลขคำสั่งซื้อสิทธิ์การดาวน์โหลดสำเร็จ", "info");
+    }
+
+    function goToCheckoutStep3() {
+      document.getElementById('checkoutStep2').classList.add('hidden');
+      document.getElementById('checkoutStep3').classList.remove('hidden');
+
+      // Highlight step 3 indicator
+      document.getElementById('checkoutStepIndicator3').className = "flex flex-col items-center gap-1 text-cyan-400";
+      document.getElementById('stepBadge3').className = "w-6 h-6 rounded-full bg-cyan-400 text-[#0b0c16] flex items-center justify-center font-bold";
+      
+      showToast("ยืนยันสลิปเงินเข้าสำเร็จเรียบร้อย! คลังโค้ดพร้อมให้รับ", "success");
+    }
+
+    // Custom Toast system
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      let bgStyle = 'glass border border-indigo-500/30 text-indigo-300';
+      let icon = 'info';
+
+      if (type === 'success') {
+        bgStyle = 'glass border border-emerald-500/30 text-emerald-400';
+        icon = 'check-circle';
+      } else if (type === 'error') {
+        bgStyle = 'glass border border-red-500/30 text-red-400';
+        icon = 'alert-triangle';
+      }
+
+      toast.className = `toast ${bgStyle}`;
+      toast.innerHTML = `
+        <i data-lucide="${icon}" class="w-5 h-5 flex-shrink-0"></i>
+        <span class="text-xs font-semibold">${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      // Trigger transition trigger
+      setTimeout(() => {
+        toast.classList.add('show');
+      }, 50);
+
+      // Destroy timer
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+          toast.remove();
+        }, 400);
+      }, 4000);
+    }
+
+    // Filter portfolio tags
+    function filterPortfolio(category) {
+      // Toggle button active classes
+      const buttons = document.querySelectorAll('.portfolio-filter-btn');
+      buttons.forEach(btn => {
+        btn.className = "portfolio-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 border border-white/10 hover:border-white/20 transition-all";
+      });
+
+      // Highlight active buttons
+      event.target.className = "portfolio-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white border border-indigo-500 transition-all";
+      
+      renderPortfolio(category);
+    }
+
+    // Submit actions
+    async function loginAdmin() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+      const msgBox = document.getElementById('loginMessage');
+      
+      msgBox.classList.remove('hidden');
+      msgBox.className = "text-xs mt-4 text-center text-cyan-400";
+      msgBox.innerText = "กำลังเชื่อมต่อกับเซิร์ฟเวอร์หลังบ้าน...";
+
+      // Real API Verification to Express server
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ username: user, password: pass })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok && result.token) {
+          msgBox.className = "text-xs mt-4 text-center text-emerald-400";
+          msgBox.innerText = result.message;
+          
+          setTimeout(async () => {
+            isLoggedIn = true;
+            sessionStorage.setItem('adminToken', result.token);
+            updateUIForLoginState();
+            closeLoginModal();
+            await loadDatabase(); // Reload including inquiries
+            showToast("เข้าสู่ระบบสำเร็จ ยินดีต้อนรับครับ!", "success");
+          }, 800);
+        } else {
+          msgBox.className = "text-xs mt-4 text-center text-red-400";
+          msgBox.innerText = result.message || "Username หรือ Password ไม่ถูกต้อง";
+        }
+      } catch (error) {
+        msgBox.className = "text-xs mt-4 text-center text-red-400";
+        msgBox.innerText = "เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์";
+      }
+    }
+
+    function logoutAdmin() {
+      isLoggedIn = false;
+      sessionStorage.removeItem('adminToken');
+      updateUIForLoginState();
+      inquiries = [];
+      renderInquiriesTable();
+      updateStats();
+      showToast("ออกจากระบบการจัดการเป็นที่เรียบร้อย", "info");
+    }
+
+    function updateUIForLoginState() {
+      const loginBtn = document.getElementById('adminLoginBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const dashboardBtn = document.getElementById('dashboardBtn');
+      const dashboardSection = document.getElementById('adminDashboardSection');
+
+      if (isLoggedIn) {
+        loginBtn.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        dashboardBtn.classList.remove('hidden');
+        dashboardSection.classList.remove('hidden');
+        
+        // Auto scroll to dashboard to welcome the admin
+        setTimeout(() => {
+          dashboardSection.scrollIntoView({ behavior: 'smooth' });
+        }, 300);
+      } else {
+        loginBtn.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+        dashboardBtn.classList.add('hidden');
+        dashboardSection.classList.add('hidden');
+      }
+    }
+
+    function toggleAdminDashboard() {
+      const dashboardSection = document.getElementById('adminDashboardSection');
+      dashboardSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Handles Portfolio Add/Update
+    async function handlePortfolioSubmit(e) {
+      e.preventDefault();
+      
+      const title = document.getElementById('portfolioTitle').value;
+      const category = document.getElementById('portfolioCategory').value;
+      const tags = document.getElementById('portfolioTags').value;
+      const shortDesc = document.getElementById('portfolioShortDesc').value;
+      const desc = document.getElementById('portfolioDesc').value;
+      const editIndex = document.getElementById('portfolioEditIndex').value;
+
+      const token = sessionStorage.getItem('adminToken');
+      const item = {
+        title,
+        category,
+        tags,
+        shortDesc,
+        desc,
+        demoLink: "#"
+      };
+
+      if (editIndex !== "") {
+        // Retrieve ID of current editing element
+        item.id = portfolioItems[parseInt(editIndex)].id;
+      }
+
+      try {
+        const response = await fetch('/api/portfolio', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(item)
+        });
+
+        if (response.ok) {
+          showToast(editIndex !== "" ? "อัปเดตข้อมูลผลงานสำเร็จ" : "เพิ่มผลงานชิ้นใหม่เรียบร้อย", "success");
+          document.getElementById('portfolioForm').reset();
+          document.getElementById('portfolioEditIndex').value = "";
+          await loadDatabase();
+        } else {
+          const errData = await response.json();
+          showToast(errData.message || "ไม่สามารถบันทึกข้อมูลได้", "error");
+        }
+      } catch (error) {
+        console.error(error);
+        showToast("เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์", "error");
+      }
+    }
+
+    // Handles Product Add/Update
+    async function handleProductSubmit(e) {
+      e.preventDefault();
+
+      const title = document.getElementById('productTitle').value;
+      const price = parseFloat(document.getElementById('productPrice').value);
+      const type = document.getElementById('productType').value;
+      const shortDesc = document.getElementById('productShortDesc').value;
+      const downloadLink = document.getElementById('productDownloadLink').value;
+      const editIndex = document.getElementById('productEditIndex').value;
+
+      const token = sessionStorage.getItem('adminToken');
+      const prod = {
+        title,
+        price,
+        type,
+        shortDesc,
+        downloadLink
+      };
+
+      if (editIndex !== "") {
+        prod.id = products[parseInt(editIndex)].id;
+      }
+
+      try {
+        const response = await fetch('/api/products', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(prod)
+        });
+
+        if (response.ok) {
+          showToast(editIndex !== "" ? "อัปเดตข้อมูลสินค้าเรียบร้อย" : "เพิ่มรายการสินค้าใหม่สำเร็จ", "success");
+          document.getElementById('productForm').reset();
+          document.getElementById('productEditIndex').value = "";
+          await loadDatabase();
+        } else {
+          const errData = await response.json();
+          showToast(errData.message || "ไม่สามารถบันทึกสินค้าได้", "error");
+        }
+      } catch (error) {
+        console.error(error);
+        showToast("เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์", "error");
+      }
+    }
+
+    // Handles Contact Form Inquiries
+    async function handleContactSubmit(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('contactName').value;
+      const email = document.getElementById('contactEmail').value;
+      const subject = document.getElementById('contactSubject').value;
+      const message = document.getElementById('contactMessage').value;
+
+      const inquiry = {
+        name,
+        email,
+        subject,
+        message
+      };
+
+      try {
+        const response = await fetch('/api/inquiries', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(inquiry)
+        });
+
+        if (response.ok) {
+          e.target.reset();
+          showToast("ส่งเรื่องความต้องการสำเร็จ! เราจะรีบติดต่อกลับโดยด่วนที่สุด", "success");
+          if (isLoggedIn) {
+            await loadInquiries();
+            updateStats();
+          }
+        } else {
+          showToast("ไม่สามารถส่งเรื่องติดต่อได้ในขณะนี้", "error");
+        }
+      } catch (error) {
+        showToast("เกิดข้อผิดพลาดในการส่งข้อมูล", "error");
+      }
+    }
+
+    async function deleteInquiry(index) {
+      if (confirm("คุณแน่ใจหรือไม่ว่าต้องการลบคำขอติดต่อข้อความนี้?")) {
+        const id = inquiries[index].id;
+        const token = sessionStorage.getItem('adminToken');
+
+        try {
+          const response = await fetch(`/api/inquiries/${id}`, {
+            method: 'DELETE',
+            headers: {
+              'Authorization': `Bearer ${token}`
+            }
+          });
+
+          if (response.ok) {
+            showToast("ลบข้อมูลคำขอติดต่อเรียบร้อย", "info");
+            await loadInquiries();
+            updateStats();
+          } else {
+            showToast("ลบข้อมูลล้มเหลว", "error");
+          }
+        } catch (error) {
+          showToast("เกิดข้อผิดพลาดในระบบ", "error");
+        }
+      }
+    }
+
+    // Helper functions
+    function padZero(num) {
+      return num < 10 ? '0' + num : num;
+    }
+
+    function getMonthName(monthIndex) {
+      const months = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+      return months[monthIndex];
+    }
+  </script>
+</body>
+</html>
